@@ -1,4 +1,32 @@
-# Getting Started with Create React App
+# propeller-react-app
+
+A minimal Create React App starter page: the React logo, an edit-and-reload prompt, and one external link. There is no routing, state, form, or data fetching in `src/App.js`; the only customisation from the stock template is that the link points to `https://www.propelleraero.com/dirtmate/` while its label still reads "Learn React", which is a known mismatch to fix before presenting this as a finished page.
+
+## Data source and retrieval
+
+- No live or external data is fetched at run time. The page renders static content bundled at build time (`src/logo.svg`, `src/App.css`), and the single outbound link is followed only if a visitor clicks it. Nothing is retrieved, so there is no retrieval date to record.
+
+## Error handling
+
+- There is no error boundary, loading state or fetch failure path, because the app makes no requests. The only fallback is the `<noscript>` message in `public/index.html` for browsers with JavaScript disabled. A broken external link or a failed asset load would not be detected by the app itself.
+- Build and test failures are the practical guardrails: CI runs `npm ci`, the Jest test suite and `npm run build` on every push to `master`.
+
+## Error analysis and limitations
+
+- The single test in `src/App.test.js` checks that the "learn react" link renders. It does not check the link destination, accessibility beyond the logo alt text, or layout at any viewport size, so a wrong URL or a broken layout would still pass.
+- Page title, meta description and web app manifest still carry Create React App defaults ("React App", "Web site created using create-react-app"). Coverage is not measured.
+- This is a starter scaffold, not a product. Treat it as a clean base for building a real page rather than as a finished site.
+
+## Run
+
+```bash
+npm ci
+npm start                              # development server on http://localhost:3000
+npm test -- --watchAll=false           # run the Jest suite once
+npm run build                          # production bundle in build/
+```
+
+---
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
